@@ -1,0 +1,31 @@
+{
+  "name": "access-check",
+  "version": "1.0.0",
+  "description": "CLI accessibility auditor — WCAG 2.2 checks on any HTML file or URL. No browser needed.",
+  "main": "src/index.js",
+  "bin": {
+    "access-check": "./bin/check.js"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "node bin/check.js --help"
+  },
+  "keywords": [
+    "accessibility",
+    "wcag",
+    "a11y",
+    "html",
+    "audit",
+    "cli"
+  ],
+  "author": "Nicholas Ashkar",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "node-html-parser": "^6.1.13"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
