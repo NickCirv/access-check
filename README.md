@@ -1,3 +1,5 @@
+![Banner](banner.svg)
+
 # access-check
 
 **Your website isn't accessible. Here's exactly what to fix.**
