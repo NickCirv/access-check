@@ -1,59 +1,86 @@
-<div align="center">
+![Nicholas Ashkar — access-check](assets/nicholas-ashkar/banner.png)
 
 # access-check
 
-**WCAG 2.2 accessibility auditor for HTML files, directories, and URLs — no browser needed.**
+Checks HTML files, directories and fetched pages for a defined set of accessibility issues without launching a browser.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-0B0A09?labelColor=0B0A09&color=555)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%3E%3D18-0B0A09?labelColor=0B0A09&color=555)](package.json)
 
-</div>
 
-## Install
 
-```bash
-npx github:NickCirv/access-check index.html
-```
 
-No global install required. Works on static files, build output, and live URLs.
 
-## Usage
+<a id="usage"></a>
 
-```bash
-# Audit a single HTML file
-npx github:NickCirv/access-check index.html
+<a id="audit-a-single-html-file"></a>
 
-# Audit all HTML files in a directory
-npx github:NickCirv/access-check ./dist/
+<a id="audit-all-html-files-in-a-directory"></a>
 
-# Audit a live URL
-npx github:NickCirv/access-check https://example.com
-```
+<a id="audit-a-live-url"></a>
 
-| Flag | Description |
-|------|-------------|
-| `--level <A\|AA\|AAA>` | WCAG conformance level (default: AA) |
-| `--format <terminal\|md\|json>` | Output format (default: terminal) |
-| `--json` | Alias for `--format json` |
-| `--strict` | Exit code 1 on any violation — use in CI |
-| `--min-severity <level>` | Only report at or above `critical`, `serious`, `warning`, or `info` |
+<a id="github-actions"></a>
 
 ## What it does
 
-Parses raw HTML and runs 30+ WCAG 2.2 rules across images, structure, navigation, forms, and ARIA — no headless browser, no Chrome binary, no runtime. Works on static build artifacts, making it practical in CI pipelines where spinning up a browser isn't an option.
+- WCAG-level filtering.
+- Severity filtering.
+- Terminal, Markdown and JSON reports.
+- --strict exits nonzero on reported violations.
 
-Checks include: missing alt text, unlabelled form inputs, skipped heading levels, missing `lang` attribute, invalid ARIA roles, broken `aria-labelledby` references, generic link text, and more.
 
-## CI Integration
+<a id="install"></a>
 
-```yaml
-# GitHub Actions
-- name: Accessibility audit
-  run: npx github:NickCirv/access-check ./dist/ --level AA --strict
+## Quickstart
+
+Prerequisites: Node.js `>=18.0.0` and npm. The checkout below pins the source used for this documentation.
+
+```sh
+git clone https://github.com/NickCirv/access-check.git
+cd access-check
+git checkout 6cbc1d6fe2571dccabf0494e6a6856ef1d8d2ddf
+npm install
 ```
 
-Exit codes: `0` = no critical/serious violations · `1` = violations found (or any violation in `--strict` mode).
+In the cloned directory:
 
----
+Create `example.html` with this deliberately incomplete image markup:
 
-<sub>Node ≥18 · MIT · by <a href="https://github.com/NickCirv">NickCirv</a></sub>
+```html
+<!doctype html>
+<html lang="en"><head><title>Image check</title></head>
+<body><main><h1>Product</h1><img src="product.png"></main></body></html>
+```
+
+```sh
+node bin/check.js example.html --format json
+```
+
+**Expected behavior (illustrative, not captured):** Prints structured accessibility findings for the HTML fixture above, including any implemented rules triggered by the unlabeled image.
+
+Examples are source-inspected, **not runtime-tested**. See the research record for verification gaps.
+
+## Boundaries and data
+
+Static rules do not evaluate rendered layout, keyboard interaction or the full accessibility experience. A clean result does not establish WCAG conformance. URL mode makes a network request.
+
+By default, critical or serious findings cause exit `1`; warning/info findings alone do not. Add `--strict` to fail on any retained violation. See [exit status and CI](docs/REFERENCE.md#exit-status-and-ci) for the exact behavior and an example.
+
+
+<a id="ci-integration"></a>
+
+## Development
+
+The manifest defines `npm test` as:
+
+```sh
+node bin/check.js --help
+```
+
+No separate behavioral test file was captured. Tests were not run for this documentation revision.
+
+See [implementation and command reference](docs/REFERENCE.md) for the package scripts and inspected interfaces, and [research record](docs/RESEARCH.md) for the pinned source, document decisions and unresolved checks.
+
+## License and contact
+
+See [LICENSE](LICENSE) for the original terms and attribution. Legal text is unchanged.
+
+[Nicholas Ashkar](https://nicholashkar.com/) · [Discuss a project](https://nicholashkar.com/#oxblood-contact)
